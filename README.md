@@ -1,80 +1,24 @@
-# 📶 BLE Distance Estimator
+# BLE Distance Calculator
 
-A minimal and modern mobile-friendly web application that calculates the estimated distance between a BLE device and a receiver using RSSI (Received Signal Strength Indicator).
+Estimates how far away a Bluetooth Low Energy device is from the strength of its signal.
 
----
+**[Try it](https://ble-distance-calculator.vercel.app)**
 
-## 📐 RSSI-to-Distance Formula
-
-The distance `d` in meters can be estimated using the following formula:
+## How it works
 
 ```
-d = 10^((P - S) / (10 * N))
+d = 10 ^ ((P - S) / (10 × N))
 ```
 
-Where:
-- **d** = Estimated distance in meters  
-- **P** = Transmitted power at 1 meter (Tx Power or Measured Power, in dBm)  
-- **S** = Measured RSSI value (in dBm)  
-- **N** = Environmental factor (typically between 2 and 4)
+| | Meaning | Example |
+| --- | --- | --- |
+| `d` | Estimated distance in metres | 6.31 |
+| `P` | Signal strength one metre from the device, in dBm | -59 |
+| `S` | Signal strength you measure now (RSSI), in dBm | -75 |
+| `N` | How much the surroundings weaken the signal, usually 2 to 4 | 2 |
 
----
+Treat the result as a rough guide. Walls, people and the way a phone is held all change the signal.
 
-## 🧮 Features
+## Run it
 
-- Simple and clean user interface
-- Optimized for mobile devices
-- Smooth hover effects
-- Instant calculation based on user input
-
----
-
-## 🛠️ Technologies Used
-
-- HTML
-- CSS
-- JavaScript
-
----
-
-## 🚀 Getting Started
-
-### 1. Clone the repository:
-```bash
-git clone https://github.com/your-username/ble-distance-estimator.git
-```
-
-### 2. Navigate to the project folder:
-```bash
-cd ble-distance-estimator
-```
-
-### 3. Open `index.html` in your browser:
-You can simply open the file directly or use a live server extension for real-time updates.
-
----
-
-## 📸 UI Preview
-
-![screenshot or gif preview here]
-
----
-
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
-
----
-
-## ✨ Contributions
-
-Feel free to fork the repository and submit a pull request to improve this tool or enhance its features!
-
----
-
-## 👨‍💻 Author
-
-Built with ❤️ by [Tanish Sen](https://github.com/TanishSen)
-```
-
-Let me know if you'd like a custom banner or screenshot preview section added!
+Everything is in one file with no dependencies. Download [index.html](index.html) and open it in a browser.
